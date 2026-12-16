@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BIOTECH AI | AI Products, Automation and Web Development</title>
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%268%27 fill=%27%230a1024%27/%3E%3Cpath d=%27M16 5l9 5v12l-9 5-9-5V10z%27 fill=%27none%27 stroke=%27%232f7bff%27 stroke-width=%272.4%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%273.5%27 fill=%27%238b5cf6%27/%3E%3C/svg%3E">
 <meta name="description" content="BIOTECH AI builds AI-powered products, automation, websites and consulting for companies worldwide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,6 +136,39 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);box-s
 .btn-p svg{vertical-align:-3px;margin-left:6px;width:18px;height:18px}
 .tag{transition:letter-spacing .2s,color .2s}.tag:hover{color:#fff}
 
+/* Catalog + services + dialog */
+.pgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.card.pcard{padding:0;display:flex;flex-direction:column}
+.pmedia{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);position:relative}
+.pmedia svg{width:100%;height:100%;display:block;transition:transform .5s}
+.pcard:hover .pmedia svg{transform:scale(1.05)}
+.badge{position:absolute;top:12px;left:12px;font-size:.75rem;padding:4px 11px;border-radius:99px;background:rgba(5,7,15,.8);border:1px solid rgba(139,92,246,.5);color:#c9b6ff}
+.pbody{padding:24px;display:flex;flex-direction:column;flex:1}
+.pbody h3{margin-bottom:8px}
+.feat-l{list-style:none;margin:16px 0 0;display:grid;gap:7px}
+.feat-l li{color:var(--muted);font-size:.9rem;padding-left:24px;position:relative}
+.feat-l li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:6px;border-left:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(-45deg)}
+.price{margin-top:16px;font-size:.88rem;color:var(--muted)}
+.actions{display:flex;gap:10px;margin-top:auto;padding-top:22px}
+.actions .btn{width:auto;flex:1;text-align:center;padding:11px 12px;font-size:.92rem}
+.sgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.card.scard{display:flex;flex-direction:column}
+.card.scard .btn{margin-top:auto;align-self:flex-start;padding:11px 22px}
+.card.scard p{margin-bottom:22px}
+.small{font-size:.85rem;color:var(--muted);margin:-8px 0 20px}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:0;width:min(580px,92vw);max-height:88vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(2,4,10,.78);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.dlg-in{position:relative;padding:32px}
+.dlg-in h3{font-size:1.5rem;margin-bottom:10px;padding-right:36px}
+.dlg-in p{color:var(--muted)}
+.dlg-in .notice{margin:18px 0}
+.dlg-in .actions{padding-top:10px;flex-wrap:wrap}
+.x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:1.4rem;cursor:pointer;transition:background .2s}
+.x:hover{background:rgba(255,255,255,.08)}
+@media (max-width:720px){.actions{flex-direction:column}.actions .btn{flex:none;width:100%}.dlg-in{padding:26px 20px}}
+
 /* Footer */
 footer{background:#03050b;border-top:1px solid var(--line);padding:64px 0 28px}
 .f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
@@ -199,8 +234,8 @@ footer li a:hover{color:#fff}
       <a href="#products" class="btn btn-g">Explore our products</a>
     </div>
     <div class="stats">
-      <div><b>AI products</b><small>Ready-to-adapt tools</small></div>
-      <div><b>Automation</b><small>Workflows that run themselves</small></div>
+      <div><b>Products</b><small>Software, tools and templates</small></div>
+      <div><b>Services</b><small>Consulting and automation</small></div>
       <div><b>Web development</b><small>Fast, mobile-first websites</small></div>
     </div>
   </div>
@@ -223,26 +258,20 @@ footer li a:hover{color:#fff}
 
 <section id="products">
   <div class="wrap">
-    <div class="head rv"><h2>AI products</h2><p class="lead">Ready-to-use tools that bring intelligence into your daily operations.</p></div>
-    <div class="grid g3 rv">
-      <article class="card feat"><span class="pill">Featured</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg></div><h3>NovaChat Assistant</h3><p>A customer support chatbot trained on your own content. It answers questions around the clock in multiple languages.</p><a class="tag" href="#contact" data-service="AI Products">Ask about this product →</a></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>InsightLens Analytics</h3><p>Turn raw data into clear dashboards, forecasts and recommendations your team can act on today.</p><a class="tag" href="#contact" data-service="AI Products">Ask about this product →</a></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>DocuMind Reader</h3><p>Extract, summarize and organize information from invoices, contracts and reports in seconds.</p><a class="tag" href="#contact" data-service="AI Products">Ask about this product →</a></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><h3>ContentForge Studio</h3><p>Generate on-brand articles, product descriptions and social posts with human-in-the-loop review.</p><a class="tag" href="#contact" data-service="AI Products">Ask about this product →</a></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>SmartSearch Engine</h3><p>Give your website or knowledge base fast, meaning-based search that understands what visitors really mean.</p><a class="tag" href="#contact" data-service="AI Products">Ask about this product →</a></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>GuardAI Monitor</h3><p>Detect unusual activity and fraud patterns early with models that learn how your business normally runs.</p><a class="tag" href="#contact" data-service="AI Products">Ask about this product →</a></article>
-    </div>
+    <div class="head rv"><h2>Products</h2><p class="lead">Our planned product catalog. These products are previews and are not yet available to purchase. Send an inquiry to ask about availability.</p></div>
+    <div class="grid pgrid rv" id="catalog"></div>
   </div>
 </section>
 
 <section class="why" id="services">
   <div class="wrap">
-    <div class="head rv"><h2>Technology services</h2><p class="lead">Expert teams for every stage, from first idea to live product.</p></div>
-    <div class="grid g2 rv">
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>AI automation</h3><p>We connect your tools and replace repetitive manual work with reliable automated workflows, from lead handling to reporting.</p><a class="tag" href="#contact" data-service="AI Automation">Discuss this service →</a></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><h3>Website development</h3><p>Fast, secure, mobile-first websites and web apps designed to look premium and convert visitors into customers.</p><a class="tag" href="#contact" data-service="Website Development">Discuss this service →</a></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div><h3>Custom software</h3><p>Tailored platforms, dashboards and integrations built around the way your company actually works.</p><a class="tag" href="#contact" data-service="Custom Software">Discuss this service →</a></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.800 1-2.300A7 7 0 0 0 12 2z"/></svg></div><h3>AI consulting</h3><p>Practical strategy and roadmaps that show where AI can create value, what it costs and how to adopt it safely.</p><a class="tag" href="#contact" data-service="AI Consulting">Discuss this service →</a></article>
+    <div class="head rv"><h2>Services</h2><p class="lead">Hands-on expert help, from the first idea to a working solution. Choose a service and tell us about your project.</p></div>
+    <div class="grid sgrid rv">
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z</svg></div><h3>AI Consulting</h3><p>We help you find where AI can realistically support your business, compare your options and build a practical, low-risk roadmap.</p><a class="btn btn-g" href="#contact" data-service="AI Consulting" data-msg="Hello, I would like to get started with AI Consulting. Here is a short description of my project and goals: ">Get Started</a></article>
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">M13 2L4 14h7l-1 8 9-12h-7z</svg></div><h3>Business Automation</h3><p>We connect the tools you already use and automate repetitive work such as data entry, notifications and reporting.</p><a class="btn btn-g" href="#contact" data-service="Business Automation" data-msg="Hello, I would like to get started with Business Automation. Here is a short description of my project and goals: ">Get Started</a></article>
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14</svg></div><h3>Custom AI Solutions</h3><p>We design and build tailored software around existing AI models for your specific use case, from first prototype to launch.</p><a class="btn btn-g" href="#contact" data-service="Custom AI Solutions" data-msg="Hello, I would like to get started with Custom AI Solutions. Here is a short description of my project and goals: ">Get Started</a></article>
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 21h8M12 18v3</svg></div><h3>Website Development</h3><p>Fast, secure, mobile-first websites and web apps with clean design, built to be easy for your team to maintain.</p><a class="btn btn-g" href="#contact" data-service="Website Development" data-msg="Hello, I would like to get started with Website Development. Here is a short description of my project and goals: ">Get Started</a></article>
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">M9 3h6M10 3v6L5 19a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 19l-5-10V3M8 15h8</svg></div><h3>Biotechnology Solutions</h3><p>Software and data solutions for biotechnology teams, such as organizing research data, building internal tools and automating documentation. We provide software only, not laboratory or medical services.</p><a class="btn btn-g" href="#contact" data-service="Biotechnology Solutions" data-msg="Hello, I would like to get started with Biotechnology Solutions. Here is a short description of my project and goals: ">Get Started</a></article>
     </div>
   </div>
 </section>
@@ -298,8 +327,7 @@ footer li a:hover{color:#fff}
         <label for="service">Service interested in <span class="req">*</span>
           <select id="service" name="service" aria-describedby="e-service">
             <option value="" selected disabled>Select a service</option>
-            <option>AI Products</option><option>AI Automation</option><option>Website Development</option>
-            <option>Custom Software</option><option>AI Consulting</option><option>Other</option>
+            <option>Product Inquiry</option><option>AI Consulting</option><option>Business Automation</option><option>Custom AI Solutions</option><option>Website Development</option><option>Biotechnology Solutions</option><option>Other</option>
           </select>
           <span class="err-t" id="e-service"></span></label>
       </div>
@@ -325,6 +353,8 @@ footer li a:hover{color:#fff}
     <div class="copy"><span>&copy; <span id="yr">2026</span> BIOTECH AI. All rights reserved.</span><span><a href="#contact">Contact us</a></span></div>
   </div>
 </footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t"><div class="dlg-in" id="dlg-body"></div></dialog>
 
 <script>
 /* Nav: scroll state + mobile menu */
@@ -368,10 +398,78 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   size();draw();
 })();
 
-/* Prefill service when a CTA carries data-service */
-document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{
-  const sel=document.getElementById('service');sel.value=a.dataset.service;clearErr(sel);
-}));
+/* Jump to the contact form with a service (and optional message) preselected */
+let lastPrefill='';
+function goContact(service,msg){
+  const sel=document.getElementById('service'),ta=document.getElementById('message'),cnt=document.getElementById('count');
+  if(service){sel.value=service;sel.removeAttribute('aria-invalid');document.getElementById('e-service').textContent=''}
+  if(msg&&(!ta.value.trim()||ta.value===lastPrefill)){ta.value=msg;lastPrefill=msg;cnt.textContent=msg.length}
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>document.getElementById('name').focus({preventScroll:true}),700);
+}
+
+/* Product catalog.
+   No payments are processed on this website. Each product has a "checkout" field:
+   leave it "" until the product really exists, then paste an https:// payment link
+   from a payment provider you set up yourself (for example a hosted checkout page).
+   While it is empty, "Buy Now" honestly explains that checkout is not open yet. */
+const PRODUCTS=[
+ {id:'software',name:'AI Software',checkout:'',
+  glyph:'<rect x="12" y="14" width="40" height="30" rx="4"/><path d="M12 23h40M22 52h20M32 44v8"/>',
+  short:'Business software with AI-assisted features, delivered as a web application.',
+  detail:'A web-based business application with AI-assisted features for everyday tasks. This product is in planning and is not available yet.',
+  features:['Web-based dashboard','User accounts and access roles','Data import and export','Email support']},
+ {id:'tools',name:'AI Tools',checkout:'',
+  glyph:'<path d="M42 12a10 10 0 0 0-10 14L14 44l6 6 18-18a10 10 0 0 0 14-10l-7 6-6-2-2-6z"/>',
+  short:'Focused single-purpose utilities that solve one task quickly in your browser.',
+  detail:'A set of small, focused tools for common tasks such as writing, summarizing and organizing information. This product is in planning and is not available yet.',
+  features:['One clear task per tool','Simple browser interface','No installation needed','Easy result export']},
+ {id:'automation',name:'AI Automation Tools',checkout:'',
+  glyph:'<circle cx="32" cy="32" r="8"/><path d="M32 10v8M32 46v8M10 32h8M46 32h8M17 17l6 6M41 41l6 6M47 17l-6 6M23 41l-6 6"/>',
+  short:'Ready-made building blocks for automating repetitive business workflows.',
+  detail:'Reusable automation components that connect common business apps and run routine tasks on a schedule. This product is in planning and is not available yet.',
+  features:['Step-by-step workflow setup','Connections to popular apps','Scheduled and triggered tasks','Activity history']},
+ {id:'templates',name:'AI Templates',checkout:'',
+  glyph:'<rect x="11" y="11" width="30" height="36" rx="3"/><rect x="24" y="20" width="30" height="36" rx="3"/>',
+  short:'Editable templates that help you start AI and automation projects faster.',
+  detail:'Downloadable, editable starting points such as prompt collections, workflow blueprints and website layouts. This product is in planning and is not available yet.',
+  features:['Prompt collections','Workflow blueprints','Fully editable files','Written setup guides']},
+ {id:'subscription',name:'AI Subscription',checkout:'',
+  glyph:'<path d="M50 27a18 18 0 0 0-32-8M14 37a18 18 0 0 0 32 8M18 11v9h9M46 53v-9h-9"/>',
+  short:'A planned membership for ongoing access to BIOTECH AI products and updates.',
+  detail:'A planned membership that would bundle access to our products, updates and support under one plan. Plans and pricing have not been defined yet.',
+  features:['One plan for multiple products','Product updates','Support access','Plan details to be announced']}
+];
+function art(p,i){
+  let g='';for(let x=0;x<=320;x+=32)g+='M'+x+' 0V200';for(let y=0;y<=200;y+=32)g+='M0 '+y+'H320';
+  return '<svg viewBox="0 0 320 200" role="img" aria-label="Illustration for '+p.name+'"><defs><linearGradient id="pg'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10224f"/><stop offset="1" stop-color="#2a1a5e"/></linearGradient></defs><rect width="320" height="200" fill="url(#pg'+i+')"/><path d="'+g+'" stroke="rgba(120,150,255,.1)"/><circle cx="40" cy="30" r="70" fill="rgba(139,92,246,.2)"/><circle cx="290" cy="180" r="80" fill="rgba(47,123,255,.22)"/><g transform="translate(112 52) scale(1.5)" fill="none" stroke="#35c8ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+p.glyph+'</g></svg>';
+}
+document.getElementById('catalog').innerHTML=PRODUCTS.map((p,i)=>
+ '<article class="card pcard"><div class="pmedia">'+art(p,i)+'<span class="badge">Coming soon</span></div><div class="pbody"><h3>'+p.name+'</h3><p>'+p.short+'</p><ul class="feat-l">'+p.features.map(f=>'<li>'+f+'</li>').join('')+'</ul><div class="price">Pricing: to be announced</div><div class="actions"><button type="button" class="btn btn-g" data-view="'+p.id+'">View Details</button><button type="button" class="btn btn-p" data-buy="'+p.id+'">Buy Now</button></div></div></article>'
+).join('');
+
+const dlg=document.getElementById('dlg'),dlgBody=document.getElementById('dlg-body');
+const byId=id=>PRODUCTS.find(p=>p.id===id);
+const inquiry=p=>'Hello, I am interested in "'+p.name+'". Please let me know about availability and pricing: ';
+function openDlg(html){
+  dlgBody.innerHTML='<button type="button" class="x" data-close aria-label="Close">&times;</button>'+html;
+  if(dlg.showModal)dlg.showModal();
+}
+function showDetails(p){
+  openDlg('<h3 id="dlg-t">'+p.name+'</h3><p>'+p.detail+'</p><div class="notice"><strong>Status:</strong> Coming soon. This product is not available for purchase yet.<br><strong>Pricing:</strong> To be announced.</div><p><strong style="color:var(--text)">Planned features</strong></p><ul class="feat-l" style="margin-bottom:8px">'+p.features.map(f=>'<li>'+f+'</li>').join('')+'</ul><div class="actions"><button type="button" class="btn btn-g" data-service="Product Inquiry" data-msg="'+inquiry(p).replace(/"/g,'&quot;')+'">Send an inquiry</button><button type="button" class="btn btn-p" data-buy="'+p.id+'">Buy Now</button></div>');
+}
+function buyNow(p){
+  if(/^https:\/\//.test(p.checkout)){window.open(p.checkout,'_blank','noopener');return}
+  openDlg('<h3 id="dlg-t">Checkout is not open yet</h3><p>'+p.name+' is not available to buy at the moment. Online checkout has not been connected, so no payment is taken and no order is created.</p><div class="notice">Interested? Send us an inquiry and we will get back to you about availability and pricing.</div><div class="actions"><button type="button" class="btn btn-p" data-service="Product Inquiry" data-msg="'+inquiry(p).replace(/"/g,'&quot;')+'">Send an inquiry</button><button type="button" class="btn btn-g" data-close>Close</button></div>');
+}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t===dlg||t.closest('[data-close]')){dlg.close&&dlg.close();return}
+  const v=t.closest('[data-view]'),b=t.closest('[data-buy]'),c=t.closest('[data-service]');
+  if(v){showDetails(byId(v.dataset.view));return}
+  if(b){buyNow(byId(b.dataset.buy));return}
+  if(c){e.preventDefault();if(dlg.open)dlg.close();goContact(c.dataset.service,c.dataset.msg||'')}
+});
 
 /* Contact form: real delivery through Web3Forms (free plan, no server needed).
    SETUP: get a free Access Key at https://web3forms.com (enter your business
@@ -379,7 +477,7 @@ document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click
    The access key is designed to be public in front-end code. It can only
    deliver messages to the email it was created for.
    Until a key is added, the form honestly reports that it cannot send. */
-const WEB3FORMS_ACCESS_KEY = "40c02f86-65b4-4279-9a72-b1fd256672ba"; // paste your key here
+const WEB3FORMS_ACCESS_KEY = ""; // paste your key here
 const ENDPOINT = "https://api.web3forms.com/submit";
 
 const form=document.getElementById('form'),result=document.getElementById('result'),
