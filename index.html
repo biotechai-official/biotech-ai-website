@@ -177,6 +177,16 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
 .svc-l li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:6px;border-left:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(-45deg)}
 .card.scard .price{margin:0 0 20px}
 
+/* Pricing */
+.pricebox{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(47,123,255,.07);display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.pl{flex-basis:100%;font-size:.8rem;color:var(--muted)}
+.amt{font-family:var(--head);font-size:2rem;font-weight:700;line-height:1.2;color:var(--text)}
+.per{color:var(--muted);font-size:.95rem}
+.mo{margin-left:auto;align-self:center;font-size:.75rem;padding:3px 11px;border-radius:99px;background:rgba(53,200,255,.12);color:var(--cyan);border:1px solid rgba(53,200,255,.3);white-space:nowrap}
+.quote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 20px;padding:12px 14px;border:1px dashed rgba(139,92,246,.5);border-radius:12px;background:rgba(139,92,246,.07);font-size:.88rem;color:var(--muted)}
+.quote .mo{margin:0;background:rgba(139,92,246,.18);color:#d4c4ff;border-color:rgba(139,92,246,.45)}
+@media (min-width:721px){.actions{flex-wrap:wrap}.actions .btn{flex:1 1 150px}}
+
 /* Footer */
 footer{background:#03050b;border-top:1px solid var(--line);padding:64px 0 28px}
 .f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
@@ -266,20 +276,20 @@ footer li a:hover{color:#fff}
 
 <section id="products">
   <div class="wrap">
-    <div class="head rv"><h2>Products</h2><p class="lead">Browse our product line. Each card shows whether a product is available to order or still in development, and orders are handled through our contact form.</p></div>
+    <div class="head rv"><h2>Products</h2><p class="lead">Subscription products priced in US dollars. Prices shown are planned prices and are not final until a product is available to order.</p></div>
     <div class="grid pgrid rv" id="catalog"></div>
   </div>
 </section>
 
 <section class="why" id="services">
   <div class="wrap">
-    <div class="head rv"><h2>Services</h2><p class="lead">Hands-on expert help, from the first idea to a working solution. Choose a service and tell us about your project.</p></div>
+    <div class="head rv"><h2>Services</h2><p class="lead">Hands-on expert help, from the first idea to a working solution. Every project is priced with a custom quote based on your needs.</p></div>
     <div class="grid sgrid rv">
-      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></div><h3>AI Consulting</h3><p>We help you find where AI can realistically support your business, compare your options and build a practical, low-risk roadmap.</p><ul class="svc-l"><li>Business needs review</li><li>AI opportunity assessment</li><li>Practical roadmap and next steps</li></ul><div class="price">Pricing: custom quote after a short discussion</div><a class="btn btn-g" href="#contact" data-service="AI Consulting" data-msg="Hello, I would like to get started with AI Consulting. Here is a short description of my project and goals: ">Get Started</a></article>
-      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Business Automation</h3><p>We connect the tools you already use and automate repetitive work such as data entry, notifications and reporting.</p><ul class="svc-l"><li>Workflow and tool review</li><li>Automation design and setup</li><li>Testing and handover</li></ul><div class="price">Pricing: custom quote after a short discussion</div><a class="btn btn-g" href="#contact" data-service="Business Automation" data-msg="Hello, I would like to get started with Business Automation. Here is a short description of my project and goals: ">Get Started</a></article>
-      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div><h3>Custom AI Solutions</h3><p>We design and build tailored software around existing AI models for your specific use case, from first prototype to launch.</p><ul class="svc-l"><li>Requirements and scoping</li><li>Prototype and iteration</li><li>Deployment support</li></ul><div class="price">Pricing: custom quote after a short discussion</div><a class="btn btn-g" href="#contact" data-service="Custom AI Solutions" data-msg="Hello, I would like to get started with Custom AI Solutions. Here is a short description of my project and goals: ">Get Started</a></article>
-      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 21h8M12 18v3"/></svg></div><h3>Website Development</h3><p>Fast, secure, mobile-first websites and web apps with clean design, built to be easy for your team to maintain.</p><ul class="svc-l"><li>Design and development</li><li>Mobile-first, responsive layouts</li><li>Launch and handover</li></ul><div class="price">Pricing: custom quote after a short discussion</div><a class="btn btn-g" href="#contact" data-service="Website Development" data-msg="Hello, I would like to get started with Website Development. Here is a short description of my project and goals: ">Get Started</a></article>
-      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 19l-5-10V3M8 15h8"/></svg></div><h3>Biotechnology Solutions</h3><p>Software and data solutions for biotechnology teams. We provide software only, not laboratory or medical services.</p><ul class="svc-l"><li>Research data organization</li><li>Internal tools and dashboards</li><li>Documentation workflow automation</li></ul><div class="price">Pricing: custom quote after a short discussion</div><a class="btn btn-g" href="#contact" data-service="Biotechnology Solutions" data-msg="Hello, I would like to get started with Biotechnology Solutions. Here is a short description of my project and goals: ">Get Started</a></article>
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></div><h3>AI Consulting</h3><p>We help you find where AI can realistically support your business, compare your options and build a practical, low-risk roadmap.</p><ul class="svc-l"><li>Business needs review</li><li>AI opportunity assessment</li><li>Practical roadmap and next steps</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-service="AI Consulting" data-msg="Hello, I would like a custom quote for AI Consulting. Here is a short description of my project and goals: ">Get Started</a></article>
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Business Automation</h3><p>We connect the tools you already use and automate repetitive work such as data entry, notifications and reporting.</p><ul class="svc-l"><li>Workflow and tool review</li><li>Automation design and setup</li><li>Testing and handover</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-service="Business Automation" data-msg="Hello, I would like a custom quote for Business Automation. Here is a short description of my project and goals: ">Get Started</a></article>
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div><h3>Custom AI Solutions</h3><p>We design and build tailored software around existing AI models for your specific use case, from first prototype to launch.</p><ul class="svc-l"><li>Requirements and scoping</li><li>Prototype and iteration</li><li>Deployment support</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-service="Custom AI Solutions" data-msg="Hello, I would like a custom quote for Custom AI Solutions. Here is a short description of my project and goals: ">Get Started</a></article>
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 21h8M12 18v3"/></svg></div><h3>Website Development</h3><p>Fast, secure, mobile-first websites and web apps with clean design, built to be easy for your team to maintain.</p><ul class="svc-l"><li>Design and development</li><li>Mobile-first, responsive layouts</li><li>Launch and handover</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-service="Website Development" data-msg="Hello, I would like a custom quote for Website Development. Here is a short description of my project and goals: ">Get Started</a></article>
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 19l-5-10V3M8 15h8"/></svg></div><h3>Biotechnology Solutions</h3><p>Software and data solutions for biotechnology teams. We provide software only, not laboratory or medical services.</p><ul class="svc-l"><li>Research data organization</li><li>Internal tools and dashboards</li><li>Documentation workflow automation</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-service="Biotechnology Solutions" data-msg="Hello, I would like a custom quote for Biotechnology Solutions. Here is a short description of my project and goals: ">Get Started</a></article>
     </div>
   </div>
 </section>
@@ -335,7 +345,7 @@ footer li a:hover{color:#fff}
         <label for="service">Service interested in <span class="req">*</span>
           <select id="service" name="service" aria-describedby="e-service">
             <option value="" selected disabled>Select a service</option>
-            <option>Product Order</option><option>Product Inquiry</option><option>AI Consulting</option><option>Business Automation</option><option>Custom AI Solutions</option><option>Website Development</option><option>Biotechnology Solutions</option><option>Other</option>
+            <option>Product Order</option><option>Early Access Request</option><option>Product Inquiry</option><option>AI Consulting</option><option>Business Automation</option><option>Custom AI Solutions</option><option>Website Development</option><option>Biotechnology Solutions</option><option>Other</option>
           </select>
           <span class="err-t" id="e-service"></span></label>
       </div>
@@ -425,55 +435,69 @@ function goContact(service,msg){
 }
 
 /* Product catalog: HOW TO EDIT
-   Each product below has two fields you control:
-     status: 'preview'    shows "In development" (not for sale yet)
-             'available'  shows "Available to order" (use only when it is truly ready)
-     price:  ''           shows "Pricing on request"
-             '$49'        shows your price, e.g. '$49', 'From $99' or '$19 / month'
-   Buy Now never takes payment. It opens the contact form as an order or inquiry,
-   and your team confirms orders manually. */
+   Each product has these fields:
+     status: 'preview'    shows "In development" and the button "Request Early Access"
+             'available'  shows "Available to order" and the button "Buy Now"
+                          (change this ONLY when the product is truly ready)
+     price:  the amount in USD, e.g. '$19'   (use '' to show "Pricing on request")
+     period: 'month' shows "/ month" and a "Monthly" label ('' for one-time prices)
+   While status is 'preview', the price is shown as a "Planned Price" (a proposal).
+   Nothing is activated automatically. No payment is taken on this website:
+   both buttons open the contact form and your team follows up manually. */
 const isAvail=p=>p.status==='available';
-const priceText=p=>p.price||'Pricing on request';
+const ctaText=p=>isAvail(p)?'Buy Now':'Request Early Access';
+const ctaService=p=>isAvail(p)?'Product Order':'Early Access Request';
 const statusText=p=>isAvail(p)?'Available to order':'In development';
+const perText=p=>p.period?'/ '+p.period:'';
+const priceLine=p=>p.price?p.price+(p.period?' '+perText(p):''):'Pricing on request';
 const orderMsg=p=>isAvail(p)
-  ?'Hello, I would like to order "'+p.name+'"'+(p.price?' ('+p.price+')':'')+'. My details and requirements: '
-  :'Hello, I am interested in "'+p.name+'", which is still in development. Please tell me about availability and pricing: ';
+  ?'Hello, I would like to order "'+p.name+'"'+(p.price?' ('+priceLine(p)+')':'')+'. My details and requirements: '
+  :'Hello, I would like to request early access to "'+p.name+'"'+(p.price?' (planned price: '+priceLine(p)+')':'')+'. Please keep me informed about availability. My details: ';
 const orderNote=p=>isAvail(p)
   ?'Orders are confirmed by our team after you send the form. No online payment is taken on this website.'
-  :'Still in development. Send an inquiry to ask about availability.';
+  :'Still in development. Request early access and we will contact you when it is available. No payment is taken.';
+function priceBox(p){
+  if(!p.price)return '<div class="pricebox"><span class="pl">Price</span><span class="amt" style="font-size:1.25rem">Pricing on request</span></div>';
+  return '<div class="pricebox"><span class="pl">'+(isAvail(p)?'Price (USD)':'Planned Price (USD)')+'</span><span class="amt">'+p.price+'</span><span class="per">'+perText(p)+'</span>'+(p.period==='month'?'<span class="mo">Monthly</span>':'')+'</div>';
+}
 const PRODUCTS=[
- {id:'software',name:'AI Software',status:'preview',price:'',
-  glyph:'<rect x="12" y="14" width="40" height="30" rx="4"/><path d="M12 23h40M22 52h20M32 44v8"/>',
-  short:'Business software with AI-assisted features, delivered as a web application.',
-  detail:'A web-based business application with AI-assisted features for everyday tasks.',
-  features:['Web-based dashboard','User accounts and access roles','Data import and export','Email support']},
- {id:'tools',name:'AI Tools',status:'preview',price:'',
-  glyph:'<path d="M42 12a10 10 0 0 0-10 14L14 44l6 6 18-18a10 10 0 0 0 14-10l-7 6-6-2-2-6z"/>',
-  short:'Focused single-purpose utilities that solve one task quickly in your browser.',
-  detail:'A set of small, focused tools for common tasks such as writing, summarizing and organizing information.',
-  features:['One clear task per tool','Simple browser interface','No installation needed','Easy result export']},
- {id:'automation',name:'AI Automation Tools',status:'preview',price:'',
-  glyph:'<circle cx="32" cy="32" r="8"/><path d="M32 10v8M32 46v8M10 32h8M46 32h8M17 17l6 6M41 41l6 6M47 17l-6 6M23 41l-6 6"/>',
-  short:'Ready-made building blocks for automating repetitive business workflows.',
-  detail:'Reusable automation components that connect common business apps and run routine tasks on a schedule.',
-  features:['Step-by-step workflow setup','Connections to popular apps','Scheduled and triggered tasks','Activity history']},
- {id:'templates',name:'AI Templates',status:'preview',price:'',
-  glyph:'<rect x="11" y="11" width="30" height="36" rx="3"/><rect x="24" y="20" width="30" height="36" rx="3"/>',
-  short:'Editable templates that help you start AI and automation projects faster.',
-  detail:'Downloadable, editable starting points such as prompt collections, workflow blueprints and website layouts.',
-  features:['Prompt collections','Workflow blueprints','Fully editable files','Written setup guides']},
- {id:'subscription',name:'AI Subscription',status:'preview',price:'',
-  glyph:'<path d="M50 27a18 18 0 0 0-32-8M14 37a18 18 0 0 0 32 8M18 11v9h9M46 53v-9h-9"/>',
-  short:'A membership for ongoing access to BIOTECH AI products and updates.',
-  detail:'A membership that bundles access to our products, updates and support under one plan.',
-  features:['One plan for multiple products','Product updates','Support access','Plan terms confirmed before you order']}
+ {id:'novachat',name:'NovaChat Assistant',status:'available',price:'$19',period:'month',
+  glyph:'<path d="M10 14h44v28H32l-13 11V42h-9z"/><path d="M21 25h22M21 33h13"/>',
+  short:'A support chatbot trained on your own content to answer common questions on your website.',
+  detail:'A support chatbot that you train on your own content, so visitors can get quick answers to common questions at any time.',
+  features:['Trained on your own content','Website chat widget','Multi-language replies','Conversation history']},
+ {id:'insightlens',name:'InsightLens Analytics',status:'available',price:'$29',period:'month',
+  glyph:'<path d="M10 52V32M22 52V20M34 52V36"/><circle cx="44" cy="22" r="9"/><path d="M51 29l6 6"/>',
+  short:'Turns your business data into clear dashboards and plain-language summaries.',
+  detail:'An analytics tool that turns spreadsheets and business data into dashboards and short written summaries your whole team can understand.',
+  features:['Spreadsheet and CSV import','Interactive dashboards','Plain-language summaries','Shareable reports']},
+ {id:'documind',name:'DocuMind Reader',status:'available',price:'$12',period:'month',
+  glyph:'<path d="M17 8h22l10 10v38H17z"/><path d="M39 8v10h10M24 30h18M24 38h18M24 46h10"/>',
+  short:'Extracts and summarizes key information from invoices, contracts and reports.',
+  detail:'A document reader that pulls out key details and short summaries from files such as invoices, contracts and reports.',
+  features:['Document upload','Key field extraction','Short summaries','Export to spreadsheet']},
+ {id:'contentforge',name:'ContentForge Studio',status:'available',price:'$19',period:'month',
+  glyph:'<path d="M12 54l4-14L42 14l8 8-26 26z"/><path d="M36 20l8 8"/>',
+  short:'Drafts articles, product descriptions and social posts in your brand voice, with review before publishing.',
+  detail:'A writing assistant that drafts marketing and product content in your brand voice. Every draft is meant to be reviewed by a person before it is published.',
+  features:['Brand voice settings','Multiple content formats','Human review step','Export-ready text']},
+ {id:'smartsearch',name:'SmartSearch Engine',status:'available',price:'$29',period:'month',
+  glyph:'<circle cx="28" cy="28" r="16"/><path d="M40 40l14 14M21 28h14"/>',
+  short:'Adds meaning-based search to your website or knowledge base.',
+  detail:'A search tool that understands the meaning of a question instead of only matching keywords, built on your own website or knowledge base content.',
+  features:['Natural-language queries','Works with your own content','Simple website embed','Search analytics']},
+ {id:'guardai',name:'GuardAI Monitor',status:'available',price:'$39',period:'month',
+  glyph:'<path d="M32 8l20 8v14c0 12-8 20-20 26-12-6-20-14-20-26V16z"/><path d="M23 31l7 7 12-14"/>',
+  short:'Watches your business data for unusual activity and alerts your team to review it.',
+  detail:'A monitoring tool that learns what normal looks like in your business data and flags unusual activity for your team to review.',
+  features:['Unusual-activity detection','Configurable alerts','Review dashboard','Activity log']}
 ];
 function art(p,i){
   let g='';for(let x=0;x<=320;x+=32)g+='M'+x+' 0V200';for(let y=0;y<=200;y+=32)g+='M0 '+y+'H320';
   return '<svg viewBox="0 0 320 200" role="img" aria-label="Illustration for '+p.name+'"><defs><linearGradient id="pg'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10224f"/><stop offset="1" stop-color="#2a1a5e"/></linearGradient></defs><rect width="320" height="200" fill="url(#pg'+i+')"/><path d="'+g+'" stroke="rgba(120,150,255,.1)"/><circle cx="40" cy="30" r="70" fill="rgba(139,92,246,.2)"/><circle cx="290" cy="180" r="80" fill="rgba(47,123,255,.22)"/><g transform="translate(112 52) scale(1.5)" fill="none" stroke="#35c8ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+p.glyph+'</g></svg>';
 }
 document.getElementById('catalog').innerHTML=PRODUCTS.map((p,i)=>
- '<article class="card pcard"><div class="pmedia">'+art(p,i)+'<span class="badge'+(isAvail(p)?' ok':'')+'">'+statusText(p)+'</span></div><div class="pbody"><h3>'+p.name+'</h3><p>'+p.short+'</p><ul class="feat-l">'+p.features.map(f=>'<li>'+f+'</li>').join('')+'</ul><div class="price">Price: <strong style="color:var(--text)">'+priceText(p)+'</strong></div><div class="pnote">'+orderNote(p)+'</div><div class="actions"><button type="button" class="btn btn-g" data-view="'+p.id+'">View Details</button><button type="button" class="btn btn-p" data-buy="'+p.id+'">Buy Now</button></div></div></article>'
+ '<article class="card pcard"><div class="pmedia">'+art(p,i)+'<span class="badge'+(isAvail(p)?' ok':'')+'">'+statusText(p)+'</span></div><div class="pbody"><h3>'+p.name+'</h3><p>'+p.short+'</p><ul class="feat-l">'+p.features.map(f=>'<li>'+f+'</li>').join('')+'</ul>'+priceBox(p)+'<div class="pnote">'+orderNote(p)+'</div><div class="actions"><button type="button" class="btn btn-g" data-view="'+p.id+'">View Details</button><button type="button" class="btn btn-p" data-buy="'+p.id+'">'+ctaText(p)+'</button></div></div></article>'
 ).join('');
 
 const dlg=document.getElementById('dlg'),dlgBody=document.getElementById('dlg-body');
@@ -483,14 +507,14 @@ function openDlg(html){
   if(dlg.showModal)dlg.showModal();
 }
 function showDetails(p){
-  openDlg('<h3 id="dlg-t">'+p.name+'</h3><p>'+p.detail+'</p><div class="notice"><strong>Status:</strong> '+(isAvail(p)?'Available to order.':'In development. Not available for purchase yet.')+'<br><strong>Price:</strong> '+priceText(p)+'<br>'+orderNote(p)+'</div><p><strong style="color:var(--text)">Features</strong></p><ul class="feat-l" style="margin-bottom:8px">'+p.features.map(f=>'<li>'+f+'</li>').join('')+'</ul><div class="actions"><button type="button" class="btn btn-p" data-buy="'+p.id+'">Buy Now</button><button type="button" class="btn btn-g" data-close>Close</button></div>');
+  openDlg('<h3 id="dlg-t">'+p.name+'</h3><p>'+p.detail+'</p>'+priceBox(p)+'<div class="notice"><strong>Status:</strong> '+(isAvail(p)?'Available to order.':'In development. Not available for purchase yet.')+'<br>'+(isAvail(p)?'':'The planned price is a proposal and may change before launch.<br>')+orderNote(p)+'</div><p><strong style="color:var(--text)">Features</strong></p><ul class="feat-l" style="margin-bottom:8px">'+p.features.map(f=>'<li>'+f+'</li>').join('')+'</ul><div class="actions"><button type="button" class="btn btn-p" data-buy="'+p.id+'">'+ctaText(p)+'</button><button type="button" class="btn btn-g" data-close>Close</button></div>');
 }
 document.addEventListener('click',e=>{
   const t=e.target;
   if(t===dlg||t.closest('[data-close]')){dlg.close&&dlg.close();return}
   const v=t.closest('[data-view]'),b=t.closest('[data-buy]'),c=t.closest('[data-service]');
   if(v){showDetails(byId(v.dataset.view));return}
-  if(b){if(dlg.open)dlg.close();goContact('Product Order',orderMsg(byId(b.dataset.buy)));return}
+  if(b){const p=byId(b.dataset.buy);if(dlg.open)dlg.close();goContact(ctaService(p),orderMsg(p));return}
   if(c){e.preventDefault();if(dlg.open)dlg.close();goContact(c.dataset.service,c.dataset.msg||'')}
 });
 
