@@ -236,6 +236,27 @@ section.legal{padding:64px 0;border-top:1px solid var(--line)}
 .legal .upd{font-size:.88rem;margin-bottom:6px}
 .copy a{text-decoration:underline;text-underline-offset:3px}.copy a:hover{color:#fff}
 
+/* FAQ accordion */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:linear-gradient(160deg,var(--card),#0a1127);border:1px solid var(--line);border-radius:14px;transition:border-color .3s,box-shadow .3s}
+.faq details:hover{border-color:rgba(53,200,255,.35)}
+.faq details[open]{border-color:rgba(53,200,255,.55);box-shadow:0 12px 36px rgba(47,123,255,.14)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--head);font-weight:500;font-size:1.08rem;min-height:60px;border-radius:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:11px;height:11px;border-right:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(45deg);transition:transform .3s;margin:-4px 4px 0 0}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.faq .ans{padding:0 24px 22px;color:var(--muted);font-size:.98rem;max-width:70ch;animation:fadeIn .35s ease}
+.faq .ans a{color:var(--cyan);text-decoration:underline}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}}
+@media (max-width:720px){.faq summary{padding:18px;font-size:1rem}.faq .ans{padding:0 18px 20px}}
+
+/* Request info box */
+.infobox{border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;background:rgba(47,123,255,.07);padding:14px 16px;font-size:.92rem;color:var(--muted);animation:fadeIn .3s ease}
+.infobox strong{color:var(--text)}
+.infobox .big{font-family:var(--head);font-size:1.5rem;font-weight:700;color:var(--text)}
+.infobox[hidden]{display:none}
+select:disabled{opacity:.55;cursor:not-allowed}
+
 /* Footer */
 footer{background:#03050b;border-top:1px solid var(--line);padding:64px 0 28px}
 .f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
@@ -289,6 +310,7 @@ footer li a:hover{color:#fff}
       <a href="#services">Services</a>
       <a href="#why">Why us</a>
       <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact" class="btn btn-p">Get in touch</a>
     </div>
   </div>
@@ -340,11 +362,11 @@ footer li a:hover{color:#fff}
   <div class="wrap">
     <div class="head rv"><h2>Services</h2><p class="lead">Hands-on expert help, from the first idea to a working solution. Every project is priced with a custom quote based on your needs.</p></div>
     <div class="grid sgrid rv">
-      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></div><h3>AI Consulting</h3><p>We help you find where AI can realistically support your business, compare your options and build a practical, low-risk roadmap.</p><ul class="svc-l"><li>Business needs review</li><li>AI opportunity assessment</li><li>Practical roadmap and next steps</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-service="AI Consulting" data-msg="Hello, I would like a custom quote for AI Consulting. Here is a short description of my project and goals: ">Get Started</a></article>
-      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Business Automation</h3><p>We connect the tools you already use and automate repetitive work such as data entry, notifications and reporting.</p><ul class="svc-l"><li>Workflow and tool review</li><li>Automation design and setup</li><li>Testing and handover</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-service="Business Automation" data-msg="Hello, I would like a custom quote for Business Automation. Here is a short description of my project and goals: ">Get Started</a></article>
-      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div><h3>Custom AI Solutions</h3><p>We design and build tailored software around existing AI models for your specific use case, from first prototype to launch.</p><ul class="svc-l"><li>Requirements and scoping</li><li>Prototype and iteration</li><li>Deployment support</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-service="Custom AI Solutions" data-msg="Hello, I would like a custom quote for Custom AI Solutions. Here is a short description of my project and goals: ">Get Started</a></article>
-      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 21h8M12 18v3"/></svg></div><h3>Website Development</h3><p>Fast, mobile-first websites and web apps with clean design, built to be easy for your team to maintain.</p><ul class="svc-l"><li>Design and development</li><li>Mobile-first, responsive layouts</li><li>Launch and handover</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-service="Website Development" data-msg="Hello, I would like a custom quote for Website Development. Here is a short description of my project and goals: ">Get Started</a></article>
-      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 19l-5-10V3M8 15h8"/></svg></div><h3>Biotechnology Solutions</h3><p>Software and data solutions for biotechnology teams. We provide software only, not laboratory or medical services.</p><ul class="svc-l"><li>Research data organization</li><li>Internal tools and dashboards</li><li>Documentation workflow automation</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-service="Biotechnology Solutions" data-msg="Hello, I would like a custom quote for Biotechnology Solutions. Here is a short description of my project and goals: ">Get Started</a></article>
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></div><h3>AI Consulting</h3><p>We help you find where AI can realistically support your business, compare your options and build a practical, low-risk roadmap.</p><ul class="svc-l"><li>Business needs review</li><li>AI opportunity assessment</li><li>Practical roadmap and next steps</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-type="quote" data-service="AI Consulting" data-msg="Hello, I would like a custom quote for AI Consulting. Here is a short description of my project and goals: ">Get Started</a></article>
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Business Automation</h3><p>We connect the tools you already use and automate repetitive work such as data entry, notifications and reporting.</p><ul class="svc-l"><li>Workflow and tool review</li><li>Automation design and setup</li><li>Testing and handover</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-type="quote" data-service="Business Automation" data-msg="Hello, I would like a custom quote for Business Automation. Here is a short description of my project and goals: ">Get Started</a></article>
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div><h3>Custom AI Solutions</h3><p>We design and build tailored software around existing AI models for your specific use case, from first prototype to launch.</p><ul class="svc-l"><li>Requirements and scoping</li><li>Prototype and iteration</li><li>Deployment support</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-type="quote" data-service="Custom AI Solutions" data-msg="Hello, I would like a custom quote for Custom AI Solutions. Here is a short description of my project and goals: ">Get Started</a></article>
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 21h8M12 18v3"/></svg></div><h3>Website Development</h3><p>Fast, mobile-first websites and web apps with clean design, built to be easy for your team to maintain.</p><ul class="svc-l"><li>Design and development</li><li>Mobile-first, responsive layouts</li><li>Launch and handover</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-type="quote" data-service="Website Development" data-msg="Hello, I would like a custom quote for Website Development. Here is a short description of my project and goals: ">Get Started</a></article>
+      <article class="card scard"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 19l-5-10V3M8 15h8"/></svg></div><h3>Biotechnology Solutions</h3><p>Software and data solutions for biotechnology teams. We provide software only, not laboratory or medical services.</p><ul class="svc-l"><li>Research data organization</li><li>Internal tools and dashboards</li><li>Documentation workflow automation</li></ul><div class="quote"><span class="mo">Custom Quote</span><span>Pricing depends on your project scope.</span></div><a class="btn btn-g" href="#contact" data-type="quote" data-service="Biotechnology Solutions" data-msg="Hello, I would like a custom quote for Biotechnology Solutions. Here is a short description of my project and goals: ">Get Started</a></article>
     </div>
   </div>
 </section>
@@ -375,6 +397,22 @@ footer li a:hover{color:#fff}
   </div>
 </section>
 
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="head rv"><h2 id="faq-h">Frequently asked questions</h2><p class="lead">Quick answers about our products, services and how to get in touch.</p></div>
+    <div class="faq rv">
+      <details name="faq"><summary>What is BIOTECH AI?</summary><div class="ans"><p>BIOTECH AI is a technology company that offers AI consulting, business automation and website development services, and is developing a line of AI-powered software products.</p></div></details>
+      <details name="faq"><summary>What products do you offer?</summary><div class="ans"><p>We are developing six AI products: NovaChat Assistant, InsightLens Analytics, DocuMind Reader, ContentForge Studio, SmartSearch Engine and GuardAI Monitor. The Products section shows what each one is planned to do, along with its planned price in US dollars.</p></div></details>
+      <details name="faq"><summary>Are your AI products available yet?</summary><div class="ans"><p>Not yet. All six products are in development and cannot be purchased at this time. The prices shown are Planned Prices, which are proposals for information only and may change before release. When a product is ready, its label will change to &ldquo;Available to order&rdquo;.</p></div></details>
+      <details name="faq"><summary>How can I request Early Access?</summary><div class="ans"><p>Open the <a href="#contact" data-type="early">contact form</a>, choose &ldquo;Request Early Access&rdquo;, pick the product and send your details. You can also click &ldquo;Request Early Access&rdquo; on a product card. A request is not a guarantee that a product will be released or available to you right away, and no payment is taken.</p></div></details>
+      <details name="faq"><summary>How does Custom Quote work?</summary><div class="ans"><p>Our services are priced by custom quote. Choose <a href="#contact" data-type="quote">&ldquo;Request a Custom Quote&rdquo;</a> in the contact form, select the service and describe your project. We review your request and reply with questions or a proposal. The scope, price and timeline are agreed in writing before any work begins, and sending a request does not create a contract or any charge.</p></div></details>
+      <details name="faq"><summary>Do you offer website development?</summary><div class="ans"><p>Yes. We build fast, mobile-first websites and web apps with a clean design. Pricing is by custom quote, so please tell us about your project through the contact form.</p></div></details>
+      <details name="faq"><summary>How can I contact BIOTECH AI?</summary><div class="ans"><p>Use the <a href="#contact" data-type="general">contact form</a> on this website. Choose the type of request, add your details and send your message. A public business email address has not been published yet.</p></div></details>
+      <details name="faq"><summary>How is customer information handled?</summary><div class="ans"><p>The details you send through the contact form (your name, email address, optional company name and message) are delivered to us through the third-party service Web3Forms and are used to respond to your request. We do not sell personal information. See the <a href="#privacy">Privacy Policy</a> for full details, including how to make a privacy request.</p></div></details>
+    </div>
+  </div>
+</section>
+
 <section class="contact" id="contact">
   <div class="wrap c-grid rv">
     <div class="c-info">
@@ -395,13 +433,22 @@ footer li a:hover{color:#fff}
         <label for="company">Company name
           <input type="text" id="company" name="company" autocomplete="organization" maxlength="100" aria-describedby="e-company" placeholder="Optional">
           <span class="err-t" id="e-company"></span></label>
-        <label for="service">Service interested in <span class="req">*</span>
-          <select id="service" name="service" aria-describedby="e-service">
-            <option value="" selected disabled>Select a service</option>
-            <option>Product Order</option><option>Early Access Request</option><option>Product Inquiry</option><option>AI Consulting</option><option>Business Automation</option><option>Custom AI Solutions</option><option>Website Development</option><option>Biotechnology Solutions</option><option>Privacy Request</option><option>Other</option>
+        <label for="reqtype">Request type <span class="req">*</span>
+          <select id="reqtype" name="reqtype" aria-describedby="e-reqtype">
+            <option value="" selected disabled>Select a request type</option>
+            <option value="early">Request Early Access (product)</option>
+            <option value="quote">Request a Custom Quote (service)</option>
+            <option value="general">Ask a General Question</option>
+            <option value="privacy">Submit a Privacy Request</option>
           </select>
-          <span class="err-t" id="e-service"></span></label>
+          <span class="err-t" id="e-reqtype"></span></label>
       </div>
+      <label for="service"><span id="service-label">Product or service</span> <span class="req">*</span>
+        <select id="service" name="service" aria-describedby="e-service" disabled>
+          <option value="" selected disabled>Choose a request type first</option>
+        </select>
+        <span class="err-t" id="e-service"></span></label>
+      <div class="infobox" id="pinfo" aria-live="polite" hidden></div>
       <label for="message">Message <span class="req">*</span>
         <textarea id="message" name="message" maxlength="2000" aria-describedby="e-message" placeholder="Tell us about your goals, timeline and any details that will help."></textarea>
         <span class="err-t" id="e-message"></span></label>
@@ -442,7 +489,7 @@ footer li a:hover{color:#fff}
     <h3>Children</h3>
     <p>This website is intended for businesses and adults. It is not directed at children, and we do not knowingly collect information from them.</p>
     <h3>Contact us about privacy</h3>
-    <p>Our company details and a public privacy email address have not been published on this website yet. To make a privacy request, use the <a href="#contact">contact form</a>, choose "Privacy Request" as the service and describe what you need.</p>
+    <p>Our company details and a public privacy email address have not been published on this website yet. To make a privacy request, use the <a href="#contact" data-type="privacy">contact form</a>, choose "Submit a Privacy Request" as the request type and describe what you need.</p>
     <h3>Changes to this policy</h3>
     <p>We may update this policy from time to time. The date at the top shows when it was last changed.</p>
   </div>
@@ -483,7 +530,7 @@ footer li a:hover{color:#fff}
   <div class="wrap">
     <div class="f-grid">
       <div><a href="#home" class="logo" style="margin-bottom:14px">BIOTECH <span>AI</span></a><p>AI products, automation and web development for ambitious companies worldwide.</p></div>
-      <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#why">Why us</a></li><li><a href="#process">Process</a></li><li><a href="#privacy">Privacy Policy</a></li><li><a href="#terms">Terms &amp; Conditions</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#why">Why us</a></li><li><a href="#process">Process</a></li><li><a href="#faq">FAQ</a></li><li><a href="#privacy">Privacy Policy</a></li><li><a href="#terms">Terms &amp; Conditions</a></li></ul></div>
       <div><h4>Solutions</h4><ul><li><a href="#products">AI products</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Consulting</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#contact">Send an inquiry</a></li><li><a href="#home">Back to top</a></li></ul></div>
     </div>
@@ -521,7 +568,7 @@ MQ.addEventListener('change',()=>setMenu(false));
 setMenu(false);
 /* Highlight the current section in the menu */
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.querySelectorAll('a[href^="#"]').forEach(a=>{a.getAttribute('href')==='#'+e.target.id?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
-['about','products','services','why','process','contact'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
+['about','products','services','why','process','faq','contact'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
 
 document.getElementById('yr').textContent=new Date().getFullYear();
 
@@ -561,11 +608,12 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* Jump to the contact form with a service (and optional message) preselected */
 let lastPrefill='';
-function goContact(service,msg){
-  const sel=document.getElementById('service'),ta=document.getElementById('message'),cnt=document.getElementById('count');
-  if(service){sel.value=service;sel.removeAttribute('aria-invalid');document.getElementById('e-service').textContent=''}
-  if(msg&&(!ta.value.trim()||ta.value===lastPrefill)){ta.value=msg;lastPrefill=msg;cnt.textContent=msg.length}
-  document.getElementById('contact').scrollIntoView({behavior:sb()});
+function goContact(type,item,msg){
+  const rt=document.getElementById('reqtype'),sv=document.getElementById('service'),ta=document.getElementById('message');
+  if(type){rt.value=type;rt.dispatchEvent(new Event('change'))}
+  if(item){sv.value=item;sv.dispatchEvent(new Event('change'))}
+  if(msg&&(!ta.value.trim()||ta.value===lastPrefill)){ta.value=msg;lastPrefill=msg;document.getElementById('count').textContent=msg.length}
+  document.getElementById('contact').scrollIntoView({behavior:sb(),block:'start'});
   setTimeout(()=>document.getElementById('name').focus({preventScroll:true}),700);
 }
 
@@ -647,10 +695,10 @@ function showDetails(p){
 document.addEventListener('click',e=>{
   const t=e.target;
   if(t===dlg||t.closest('[data-close]')){dlg.close&&dlg.close();return}
-  const v=t.closest('[data-view]'),b=t.closest('[data-buy]'),c=t.closest('[data-service]');
+  const v=t.closest('[data-view]'),b=t.closest('[data-buy]'),c=t.closest('[data-type]');
   if(v){showDetails(byId(v.dataset.view));return}
-  if(b){const p=byId(b.dataset.buy);if(dlg.open)dlg.close();goContact(ctaService(p),orderMsg(p));return}
-  if(c){e.preventDefault();if(dlg.open)dlg.close();goContact(c.dataset.service,c.dataset.msg||'')}
+  if(b){const p=byId(b.dataset.buy);if(dlg.open)dlg.close();goContact(isAvail(p)?'order':'early',p.name,orderMsg(p));return}
+  if(c){e.preventDefault();if(dlg.open)dlg.close();goContact(c.dataset.type,c.dataset.service||'',c.dataset.msg||'')}
 });
 
 /* Contact form: real delivery through Web3Forms (free plan, no server needed).
@@ -670,7 +718,8 @@ const rules={
   name:v=>v.length<2?'Please enter your full name.':/[<>]/.test(v)?'Name contains invalid characters.':'',
   email:v=>!v?'Please enter your email address.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'Enter a valid email, such as name@company.com.':'',
   company:v=>/[<>]/.test(v)?'Company name contains invalid characters.':'',
-  service:v=>!v?'Please choose a service.':'',
+  reqtype:v=>!v?'Please choose what you would like to do.':'',
+  service:v=>field('reqtype').value&&!v?'Please choose an option from the list.':'',
   message:v=>v.length<20?'Please write at least 20 characters so we understand your needs.':'',
   consent:()=>field('consent').checked?'':'Please agree to the Privacy Policy before sending your message.'
 };
@@ -685,6 +734,47 @@ msgEl.addEventListener('input',()=>countEl.textContent=msgEl.value.length);
 
 function showResult(html){result.innerHTML=html;result.hidden=false;result.scrollIntoView({behavior:sb(),block:'nearest'})}
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* Request types: the second list changes with the request type */
+const SERVICE_NAMES=['AI Consulting','Business Automation','Custom AI Solutions','Website Development','Biotechnology Solutions'];
+const plain4=a=>a.map(n=>({v:n,t:n}));
+const ppText=p=>p.price?(isAvail(p)?'':'Planned Price: ')+priceLine(p):'Pricing on request';
+const REQ_TYPES={
+  early:{label:'Product',ph:'Select a product',opts:()=>PRODUCTS.map(p=>({v:p.name,t:p.name+' ('+ppText(p)+')'}))},
+  order:{label:'Product',ph:'Select a product',opts:()=>PRODUCTS.filter(isAvail).map(p=>({v:p.name,t:p.name+' ('+ppText(p)+')'}))},
+  quote:{label:'Service',ph:'Select a service',opts:()=>plain4(SERVICE_NAMES)},
+  general:{label:'Topic',ph:'Select a topic',opts:()=>plain4(['About BIOTECH AI','About our products','About our services','Something else'])},
+  privacy:{label:'Request',ph:'Select a request',opts:()=>plain4(['Access to my information','Correction of my information','Deletion of my information','Another privacy question'])}
+};
+function infoHTML(type,item){
+  const p=(type==='early'||type==='order')?PRODUCTS.find(x=>x.name===item):null;
+  if(p)return '<strong>'+p.name+'</strong><br>'+(p.price?'<span class="big">'+p.price+'</span> '+perText(p)+' (USD) <span class="mo">'+(isAvail(p)?'Price':'Planned Price')+'</span>':'Pricing on request')+'<br>Status: '+(isAvail(p)?'Available to order.':'In development. Not available for purchase yet.')+'<br>This is information only. Sending this request does not charge you or reserve a product. '+(isAvail(p)?'Our team confirms orders after you send the form.':'Planned prices are proposals and may change before release.');
+  if(type==='quote'&&item)return '<strong>Custom Quote</strong><br>Pricing depends on your project scope. Sending this request does not create a contract or any charge.';
+  if(type==='privacy'&&item)return 'Privacy requests are handled as described in the Privacy Policy section of this page.';
+  return '';
+}
+function autoMsg(type,item){
+  const p=PRODUCTS.find(x=>x.name===item);
+  if((type==='early'||type==='order')&&p)return orderMsg(p);
+  if(type==='quote'&&item)return 'Hello, I would like a custom quote for '+item+'. Here is a short description of my project and goals: ';
+  if(type==='privacy'&&item)return 'Hello, I would like to make a privacy request: '+item+'. Details: ';
+  return '';
+}
+const rtEl=field('reqtype'),svEl=field('service'),infoEl=document.getElementById('pinfo');
+if(PRODUCTS.some(isAvail)){const o=document.createElement('option');o.value='order';o.textContent='Order a Product';rtEl.insertBefore(o,rtEl.options[2])}
+function setMsg(t){msgEl.value=t;lastPrefill=t;countEl.textContent=t.length}
+function maybePrefill(t){if(t&&(!msgEl.value.trim()||msgEl.value===lastPrefill))setMsg(t)}
+function updateInfo(){const h=infoHTML(rtEl.value,svEl.value);infoEl.innerHTML=h;infoEl.hidden=!h}
+function populate(){
+  const cfg=REQ_TYPES[rtEl.value];
+  svEl.innerHTML='<option value="" selected disabled>'+(cfg?cfg.ph:'Choose a request type first')+'</option>'+(cfg?cfg.opts().map(o=>'<option value="'+o.v+'">'+o.t+'</option>').join(''):'');
+  svEl.disabled=!cfg;
+  document.getElementById('service-label').textContent=cfg?cfg.label:'Product or service';
+  clearErr(svEl);updateInfo();
+}
+rtEl.addEventListener('change',()=>{if(lastPrefill&&msgEl.value===lastPrefill)setMsg('');populate()});
+svEl.addEventListener('change',()=>{updateInfo();maybePrefill(autoMsg(rtEl.value,svEl.value))});
+form.addEventListener('reset',()=>setTimeout(()=>{lastPrefill='';populate()},0));
 
 const btn=document.getElementById('submit'),btnHTML=btn.innerHTML;
 function setBusy(on){btn.disabled=on;btn.innerHTML=on?'Sending...':btnHTML;form.setAttribute('aria-busy',on)}
@@ -702,8 +792,8 @@ form.addEventListener('submit',async e=>{
   if(btn.disabled)return;
   const ids=Object.keys(rules),ok=ids.map(check).every(Boolean);
   if(!ok){field(ids.find(id=>field(id).hasAttribute('aria-invalid'))).focus();result.hidden=true;return}
-  const d={name:field('name').value.trim(),email:field('email').value.trim(),company:field('company').value.trim(),service:field('service').value,message:msgEl.value.trim()};
-  const plain='Name: '+d.name+'\nEmail: '+d.email+'\nCompany: '+(d.company||'-')+'\nService: '+d.service+'\n\n'+d.message;
+  const d={name:field('name').value.trim(),email:field('email').value.trim(),company:field('company').value.trim(),service:field('service').value,type:rtEl.selectedOptions[0].text,price:(()=>{const q=PRODUCTS.find(x=>x.name===field('service').value);return (rtEl.value==='early'||rtEl.value==='order')&&q?ppText(q):''})(),message:msgEl.value.trim()};
+  const plain='Name: '+d.name+'\nEmail: '+d.email+'\nCompany: '+(d.company||'-')+'\nRequest type: '+d.type+'\nService: '+d.service+'\nPlanned price (information only): '+(d.price||'-')+'\n\n'+d.message;
 
   if(!WEB3FORMS_ACCESS_KEY){
     console.warn('BIOTECH AI: contact form is not configured. Add your Web3Forms access key to WEB3FORMS_ACCESS_KEY.');
@@ -719,9 +809,9 @@ form.addEventListener('submit',async e=>{
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({
         access_key:WEB3FORMS_ACCESS_KEY,
-        subject:'New BIOTECH AI website inquiry: '+d.service,
+        subject:'New BIOTECH AI inquiry: '+d.type+' - '+d.service,
         from_name:'BIOTECH AI Website',
-        name:d.name,email:d.email,company:d.company||'Not provided',service:d.service,message:d.message,
+        name:d.name,email:d.email,company:d.company||'Not provided',service:d.service,request_type:d.type,planned_price_info:d.price||'Not applicable',message:d.message,
         botcheck:field('website').value,
         privacy_consent:'Agreed to the Privacy Policy on '+new Date().toISOString()
       })
