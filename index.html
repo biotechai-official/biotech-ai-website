@@ -16,9 +16,9 @@
   --head:'Space Grotesk','Segoe UI',Roboto,sans-serif; --body:'Inter','Segoe UI',Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
 body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.65;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 img,svg{max-width:100%}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .wrap{width:min(1160px,92%);margin:0 auto}
@@ -53,7 +53,7 @@ nav.scrolled{background:rgba(5,7,15,.88);backdrop-filter:blur(14px);border-color
 .btn-g:hover{border-color:var(--cyan);background:rgba(53,200,255,.08);transform:translateY(-2px)}
 
 /* Hero */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:130px 0 80px;background:radial-gradient(ellipse at 75% 20%,rgba(139,92,246,.18),transparent 55%),radial-gradient(ellipse at 10% 80%,rgba(47,123,255,.16),transparent 55%),var(--bg)}
+.hero{min-height:100vh;min-height:100dvh;display:flex;align-items:center;position:relative;padding:130px 0 80px;background:radial-gradient(ellipse at 75% 20%,rgba(139,92,246,.18),transparent 55%),radial-gradient(ellipse at 10% 80%,rgba(47,123,255,.16),transparent 55%),var(--bg)}
 #net{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
 .hero .wrap{position:relative}
 .hero h1{font-size:clamp(2.4rem,7vw,5rem);max-width:15ch;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
@@ -61,7 +61,7 @@ nav.scrolled{background:rgba(5,7,15,.88);backdrop-filter:blur(14px);border-color
 .hero p{margin:24px 0 36px;max-width:56ch;color:var(--muted);font-size:1.12rem;animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
 .cta{display:flex;flex-wrap:wrap;gap:14px;animation:rise .9s .3s cubic-bezier(.2,.7,.2,1) both}
 .stats{display:flex;flex-wrap:wrap;gap:36px;margin-top:64px;animation:rise .9s .45s cubic-bezier(.2,.7,.2,1) both}
-.stats b{display:block;font-family:var(--head);font-size:1.9rem}
+.stats b{display:block;font-family:var(--head);font-size:1.35rem}
 .stats small{color:var(--muted)}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 
@@ -116,6 +116,21 @@ textarea{min-height:130px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,123,255,.2)}
 #msg{font-size:.95rem;min-height:1.4em}
 #msg.ok{color:#5ce1a0}#msg.err{color:#ff8a8a}
+
+/* Form states */
+.req{color:var(--cyan)}
+.err-t{color:#ff8f8f;font-size:.82rem;min-height:1.1em;font-weight:400}
+[aria-invalid="true"]{border-color:#ff6b6b!important}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.hint{color:var(--muted);font-size:.8rem;text-align:right}
+.ph{display:inline-block;border:1px dashed var(--purple);padding:2px 10px;border-radius:6px;color:#c9b6ff;font-size:.93rem}
+.notice{border:1px solid var(--line);border-left:3px solid var(--cyan);background:#070c1c;border-radius:10px;padding:16px 18px;font-size:.93rem;color:var(--muted)}
+.notice strong{color:var(--text)}
+.notice .btn{margin-top:12px;padding:10px 18px;font-size:.9rem}
+.notice[hidden]{display:none}
+.btn[disabled]{opacity:.6;cursor:not-allowed;transform:none}
+.btn-p svg{vertical-align:-3px;margin-left:6px;width:18px;height:18px}
+.tag{transition:letter-spacing .2s,color .2s}.tag:hover{color:#fff}
 
 /* Footer */
 footer{background:#03050b;border-top:1px solid var(--line);padding:64px 0 28px}
@@ -182,9 +197,9 @@ footer li a:hover{color:#fff}
       <a href="#products" class="btn btn-g">Explore our products</a>
     </div>
     <div class="stats">
-      <div><b data-count="120" data-suffix="+">0</b><small>Projects delivered</small></div>
-      <div><b data-count="35" data-suffix="+">0</b><small>Countries served</small></div>
-      <div><b data-count="98" data-suffix="%">0</b><small>Client satisfaction</small></div>
+      <div><b>AI products</b><small>Ready-to-adapt tools</small></div>
+      <div><b>Automation</b><small>Workflows that run themselves</small></div>
+      <div><b>Web development</b><small>Fast, mobile-first websites</small></div>
     </div>
   </div>
 </header>
@@ -208,12 +223,12 @@ footer li a:hover{color:#fff}
   <div class="wrap">
     <div class="head rv"><h2>AI products</h2><p class="lead">Ready-to-use tools that bring intelligence into your daily operations.</p></div>
     <div class="grid g3 rv">
-      <article class="card feat"><span class="pill">Popular</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg></div><h3>NovaChat Assistant</h3><p>A customer support chatbot trained on your own content. It answers questions around the clock in multiple languages.</p><a class="tag" href="#contact">Request a demo →</a></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>InsightLens Analytics</h3><p>Turn raw data into clear dashboards, forecasts and recommendations your team can act on today.</p><a class="tag" href="#contact">Request a demo →</a></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>DocuMind Reader</h3><p>Extract, summarize and organize information from invoices, contracts and reports in seconds.</p><a class="tag" href="#contact">Request a demo →</a></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><h3>ContentForge Studio</h3><p>Generate on-brand articles, product descriptions and social posts with human-in-the-loop review.</p><a class="tag" href="#contact">Request a demo →</a></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>SmartSearch Engine</h3><p>Give your website or knowledge base fast, meaning-based search that understands what visitors really mean.</p><a class="tag" href="#contact">Request a demo →</a></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>GuardAI Monitor</h3><p>Detect unusual activity and fraud patterns early with models that learn how your business normally runs.</p><a class="tag" href="#contact">Request a demo →</a></article>
+      <article class="card feat"><span class="pill">Featured</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg></div><h3>NovaChat Assistant</h3><p>A customer support chatbot trained on your own content. It answers questions around the clock in multiple languages.</p><a class="tag" href="#contact" data-service="AI Products">Ask about this product →</a></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>InsightLens Analytics</h3><p>Turn raw data into clear dashboards, forecasts and recommendations your team can act on today.</p><a class="tag" href="#contact" data-service="AI Products">Ask about this product →</a></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>DocuMind Reader</h3><p>Extract, summarize and organize information from invoices, contracts and reports in seconds.</p><a class="tag" href="#contact" data-service="AI Products">Ask about this product →</a></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><h3>ContentForge Studio</h3><p>Generate on-brand articles, product descriptions and social posts with human-in-the-loop review.</p><a class="tag" href="#contact" data-service="AI Products">Ask about this product →</a></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>SmartSearch Engine</h3><p>Give your website or knowledge base fast, meaning-based search that understands what visitors really mean.</p><a class="tag" href="#contact" data-service="AI Products">Ask about this product →</a></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>GuardAI Monitor</h3><p>Detect unusual activity and fraud patterns early with models that learn how your business normally runs.</p><a class="tag" href="#contact" data-service="AI Products">Ask about this product →</a></article>
     </div>
   </div>
 </section>
@@ -222,10 +237,10 @@ footer li a:hover{color:#fff}
   <div class="wrap">
     <div class="head rv"><h2>Technology services</h2><p class="lead">Expert teams for every stage, from first idea to live product.</p></div>
     <div class="grid g2 rv">
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>AI automation</h3><p>We connect your tools and replace repetitive manual work with reliable automated workflows, from lead handling to reporting.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><h3>Website development</h3><p>Fast, secure, mobile-first websites and web apps designed to look premium and convert visitors into customers.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div><h3>Custom software</h3><p>Tailored platforms, dashboards and integrations built around the way your company actually works.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.800 1-2.300A7 7 0 0 0 12 2z"/></svg></div><h3>AI consulting</h3><p>Practical strategy and roadmaps that show where AI can create value, what it costs and how to adopt it safely.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>AI automation</h3><p>We connect your tools and replace repetitive manual work with reliable automated workflows, from lead handling to reporting.</p><a class="tag" href="#contact" data-service="AI Automation">Discuss this service →</a></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><h3>Website development</h3><p>Fast, secure, mobile-first websites and web apps designed to look premium and convert visitors into customers.</p><a class="tag" href="#contact" data-service="Website Development">Discuss this service →</a></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg></div><h3>Custom software</h3><p>Tailored platforms, dashboards and integrations built around the way your company actually works.</p><a class="tag" href="#contact" data-service="Custom Software">Discuss this service →</a></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.800 1-2.300A7 7 0 0 0 12 2z"/></svg></div><h3>AI consulting</h3><p>Practical strategy and roadmaps that show where AI can create value, what it costs and how to adopt it safely.</p><a class="tag" href="#contact" data-service="AI Consulting">Discuss this service →</a></article>
     </div>
   </div>
 </section>
@@ -235,9 +250,9 @@ footer li a:hover{color:#fff}
     <div class="head rv"><h2>Why choose us</h2><p class="lead">The details that make working with BIOTECH AI different.</p></div>
     <div class="grid g3 rv">
       <article class="card"><h3>Business-first thinking</h3><p>We measure success by saved hours, new revenue and happier customers, not by buzzwords.</p></article>
-      <article class="card"><h3>Global, always reachable</h3><p>Our team works across time zones and communicates clearly in English every step of the way.</p></article>
+      <article class="card"><h3>Built for international clients</h3><p>Clear communication in professional English and solutions designed to work for customers worldwide.</p></article>
       <article class="card"><h3>Security by design</h3><p>Your data stays yours. We follow privacy best practices and build with strong access controls.</p></article>
-      <article class="card"><h3>Fast delivery</h3><p>Short build cycles with working demos, so you see real progress every week.</p></article>
+      <article class="card"><h3>Transparent progress</h3><p>Short build cycles with regular updates, so you always know where your project stands.</p></article>
       <article class="card"><h3>Scalable foundations</h3><p>Clean architecture that grows with your users, your data and your ambitions.</p></article>
       <article class="card"><h3>Ongoing support</h3><p>We monitor, improve and maintain what we build long after launch day.</p></article>
     </div>
@@ -260,22 +275,39 @@ footer li a:hover{color:#fff}
   <div class="wrap c-grid rv">
     <div class="c-info">
       <h2>Let's build something intelligent</h2>
-      <p class="lead">Tell us about your project and we will reply within one business day with next steps.</p>
-      <p><strong>Email</strong><br><a href="mailto:hello@biotechai.example">hello@biotechai.example</a></p>
-      <p><strong>Hours</strong><br>Monday to Friday, 9 AM to 6 PM (UTC)</p>
-      <p><strong>Location</strong><br>Remote-first team serving clients worldwide</p>
+      <p class="lead">Tell us about your project and which service you need. Share a few details and we will take it from there.</p>
+      <p><strong>Business email</strong><br><span class="ph">[Your business email will be added here]</span></p>
+      <p><strong>Business hours</strong><br><span class="ph">[Business hours to be added]</span></p>
+      <p><strong>Location</strong><br><span class="ph">[Company location to be added]</span></p>
     </div>
-    <form id="form" novalidate>
+    <form id="form" novalidate autocomplete="on">
       <div class="row">
-        <label>Full name<input type="text" id="name" autocomplete="name" required></label>
-        <label>Email address<input type="email" id="email" autocomplete="email" required></label>
+        <label for="name">Full name <span class="req">*</span>
+          <input type="text" id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="e-name" placeholder="Jane Smith">
+          <span class="err-t" id="e-name"></span></label>
+        <label for="email">Email address <span class="req">*</span>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="e-email" placeholder="jane@company.com">
+          <span class="err-t" id="e-email"></span></label>
       </div>
-      <label>What do you need?
-        <select id="topic"><option>AI product demo</option><option>AI automation</option><option>Website development</option><option>AI consulting</option><option>Something else</option></select>
-      </label>
-      <label>Project details<textarea id="text" required></textarea></label>
-      <button class="btn btn-p" type="submit">Send message</button>
-      <p id="msg" role="status"></p>
+      <div class="row">
+        <label for="company">Company name
+          <input type="text" id="company" name="company" autocomplete="organization" maxlength="100" aria-describedby="e-company" placeholder="Optional">
+          <span class="err-t" id="e-company"></span></label>
+        <label for="service">Service interested in <span class="req">*</span>
+          <select id="service" name="service" aria-describedby="e-service">
+            <option value="" selected disabled>Select a service</option>
+            <option>AI Products</option><option>AI Automation</option><option>Website Development</option>
+            <option>Custom Software</option><option>AI Consulting</option><option>Other</option>
+          </select>
+          <span class="err-t" id="e-service"></span></label>
+      </div>
+      <label for="message">Message <span class="req">*</span>
+        <textarea id="message" name="message" maxlength="2000" aria-describedby="e-message" placeholder="Tell us about your goals, timeline and any details that will help."></textarea>
+        <span class="err-t" id="e-message"></span></label>
+      <div class="hint"><span id="count">0</span> / 2000</div>
+      <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-p" type="submit" id="submit">Submit inquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="notice" id="result" role="status" aria-live="polite" hidden></div>
     </form>
   </div>
 </section>
@@ -286,9 +318,9 @@ footer li a:hover{color:#fff}
       <div><a href="#home" class="logo" style="margin-bottom:14px">BIOTECH <span>AI</span></a><p>AI products, automation and web development for ambitious companies worldwide.</p></div>
       <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#why">Why us</a></li><li><a href="#process">Process</a></li></ul></div>
       <div><h4>Solutions</h4><ul><li><a href="#products">AI products</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Consulting</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:hello@biotechai.example">hello@biotechai.example</a></li><li><a href="#contact">Request a quote</a></li><li><a href="#home">Back to top</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><span class="ph">[Business email to be added]</span></li><li><a href="#contact">Send an inquiry</a></li><li><a href="#home">Back to top</a></li></ul></div>
     </div>
-    <div class="copy"><span>&copy; <span id="yr">2026</span> BIOTECH AI. All rights reserved.</span><span>Privacy Policy &nbsp;|&nbsp; Terms of Service</span></div>
+    <div class="copy"><span>&copy; <span id="yr">2026</span> BIOTECH AI. All rights reserved.</span><span><a href="#contact">Contact us</a></span></div>
   </div>
 </footer>
 
@@ -300,13 +332,9 @@ burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burg
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
 document.getElementById('yr').textContent=new Date().getFullYear();
 
-/* Section reveal + animated counters */
+/* Section reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-document.querySelectorAll('[data-count]').forEach(el=>{
-  const end=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now()+500;
-  (function tick(t){const p=Math.min(Math.max((t-t0)/1500,0),1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(tick)})(performance.now());
-});
 
 /* Hero: interactive neural network canvas */
 (function(){
@@ -338,16 +366,59 @@ document.querySelectorAll('[data-count]').forEach(el=>{
   size();draw();
 })();
 
-/* Contact form (front-end only prototype: opens the visitor's email app) */
-document.getElementById('form').addEventListener('submit',e=>{
+/* Prefill service when a CTA carries data-service */
+document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{
+  const sel=document.getElementById('service');sel.value=a.dataset.service;clearErr(sel);
+}));
+
+/* Contact form
+   PROTOTYPE MODE: no email is sent from this page.
+   When you have a real business email, put it in CONTACT_EMAIL below.
+   The form will then open the visitor's email app with the message filled in
+   (the visitor still has to press Send). For fully automatic delivery you would
+   connect a form service such as Formspree or Web3Forms (free plans exist). */
+const CONTACT_EMAIL = ""; // e.g. "you@yourdomain.com"
+
+const form=document.getElementById('form'),result=document.getElementById('result'),
+      msgEl=document.getElementById('message'),countEl=document.getElementById('count');
+const field=id=>document.getElementById(id);
+function setErr(el,text){el.setAttribute('aria-invalid','true');field('e-'+el.id).textContent=text}
+function clearErr(el){el.removeAttribute('aria-invalid');field('e-'+el.id).textContent=''}
+const rules={
+  name:v=>v.length<2?'Please enter your full name.':/[<>]/.test(v)?'Name contains invalid characters.':'',
+  email:v=>!v?'Please enter your email address.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'Enter a valid email, such as name@company.com.':'',
+  company:v=>/[<>]/.test(v)?'Company name contains invalid characters.':'',
+  service:v=>!v?'Please choose a service.':'',
+  message:v=>v.length<20?'Please write at least 20 characters so we understand your needs.':''
+};
+function check(id){const el=field(id),err=rules[id](el.value.trim());err?setErr(el,err):clearErr(el);return !err}
+Object.keys(rules).forEach(id=>{
+  const el=field(id);
+  el.addEventListener('blur',()=>{if(el.value.trim()||el.hasAttribute('aria-invalid'))check(id)});
+  el.addEventListener('input',()=>{if(el.hasAttribute('aria-invalid'))check(id)});
+  el.addEventListener('change',()=>{if(el.hasAttribute('aria-invalid'))check(id)});
+});
+msgEl.addEventListener('input',()=>countEl.textContent=msgEl.value.length);
+
+function showResult(html){result.innerHTML=html;result.hidden=false;result.scrollIntoView({behavior:'smooth',block:'nearest'})}
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+form.addEventListener('submit',e=>{
   e.preventDefault();
-  const n=document.getElementById('name').value.trim(),em=document.getElementById('email').value.trim(),
-        t=document.getElementById('topic').value,tx=document.getElementById('text').value.trim(),msg=document.getElementById('msg');
-  if(!n||!/^\S+@\S+\.\S+$/.test(em)||tx.length<10){msg.className='err';msg.textContent='Please enter your name, a valid email and at least 10 characters of project details.';return}
-  const body=encodeURIComponent('Name: '+n+'\nEmail: '+em+'\nTopic: '+t+'\n\n'+tx);
-  location.href='mailto:hello@biotechai.example?subject='+encodeURIComponent('BIOTECH AI inquiry: '+t)+'&body='+body;
-  msg.className='ok';msg.textContent='Thank you, '+n+'. Your email app is opening so you can send this message.';
-  e.target.reset();
+  if(field('website').value)return; // spam trap
+  const ids=Object.keys(rules),ok=ids.map(check).every(Boolean);
+  if(!ok){field(ids.find(id=>field(id).hasAttribute('aria-invalid'))).focus();result.hidden=true;return}
+  const d={name:field('name').value.trim(),email:field('email').value.trim(),company:field('company').value.trim(),service:field('service').value,message:msgEl.value.trim()};
+  const text='Name: '+d.name+'\nEmail: '+d.email+'\nCompany: '+(d.company||'-')+'\nService: '+d.service+'\n\n'+d.message;
+  if(CONTACT_EMAIL){
+    location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Website inquiry: '+d.service)+'&body='+encodeURIComponent(text);
+    showResult('<strong>Almost done, '+esc(d.name)+'.</strong> Your email app should open with your message ready. It is only sent once you press Send there.');
+  }else{
+    showResult('<strong>Message not sent.</strong> This form is in prototype mode and is not yet connected to an email service, so nothing was delivered. Your details were checked and stay on your device. You can copy your message below.<br><button type="button" class="btn btn-g" id="copy">Copy my message</button>');
+    field('copy').addEventListener('click',async ev=>{
+      try{await navigator.clipboard.writeText(text);ev.target.textContent='Copied'}catch(_){ev.target.textContent='Copy failed. Select the text in the form instead.'}
+    });
+  }
 });
 </script>
 </body>
