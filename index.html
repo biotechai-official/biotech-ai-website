@@ -8,6 +8,35 @@
 <meta name="theme-color" content="#05070f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%268%27 fill=%27%230a1024%27/%3E%3Cpath d=%27M16 5l9 5v12l-9 5-9-5V10z%27 fill=%27none%27 stroke=%27%232f7bff%27 stroke-width=%272.4%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%273.5%27 fill=%27%238b5cf6%27/%3E%3C/svg%3E">
 <meta name="description" content="BIOTECH AI offers AI consulting, business automation and website development, and is developing AI-powered products.">
+<link rel="canonical" href="https://biotechai-official.github.io/biotech-ai-website/">
+<link rel="alternate" hreflang="en" href="https://biotechai-official.github.io/biotech-ai-website/">
+<link rel="alternate" hreflang="x-default" href="https://biotechai-official.github.io/biotech-ai-website/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BIOTECH AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="BIOTECH AI | AI Products, Automation and Web Development">
+<meta property="og:description" content="BIOTECH AI offers AI consulting, business automation and website development, and is developing AI-powered products.">
+<meta property="og:url" content="https://biotechai-official.github.io/biotech-ai-website/">
+<meta property="og:image" content="https://biotechai-official.github.io/biotech-ai-website/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BIOTECH AI logo with the text AI consulting, business automation and website development">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BIOTECH AI | AI Products, Automation and Web Development">
+<meta name="twitter:description" content="BIOTECH AI offers AI consulting, business automation and website development, and is developing AI-powered products.">
+<meta name="twitter:image" content="https://biotechai-official.github.io/biotech-ai-website/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"BIOTECH AI","url":"https://biotechai-official.github.io/biotech-ai-website/","description":"BIOTECH AI offers AI consulting, business automation and website development, and is developing AI-powered products."}
+</script>
+<noscript><style>
+.rv{opacity:1!important;transform:none!important}
+.burger{display:none!important}
+.nav-in{flex-wrap:wrap;height:auto;padding:10px 0}
+.links{position:static!important;transform:none!important;flex-direction:row!important;flex-wrap:wrap;gap:6px 18px!important;background:none!important;border:0!important;padding:0!important}
+.links a{border:0!important;padding:6px 0!important}
+#form button[type=submit]{display:none}
+</style></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -187,6 +216,26 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
 .quote .mo{margin:0;background:rgba(139,92,246,.18);color:#d4c4ff;border-color:rgba(139,92,246,.45)}
 @media (min-width:721px){.actions{flex-wrap:wrap}.actions .btn{flex:1 1 150px}}
 
+/* Accessibility + legal + consent */
+.skip{position:absolute;left:12px;top:-72px;z-index:100;background:#fff;color:#05070f;padding:12px 18px;border-radius:8px;font-weight:600;transition:top .2s}
+.skip:focus{top:12px}
+main:focus{outline:none}
+.links a[aria-current]:not(.btn){color:#fff}
+.links a[aria-current]:not(.btn)::after{width:100%}
+.nsbar{padding:84px 5% 14px;background:#1a1030;border-bottom:1px solid var(--line);text-align:center;font-size:.92rem;color:var(--text)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:.9rem;color:var(--muted);cursor:pointer}
+.consent input{width:24px;height:24px;flex:none;margin-top:1px;padding:0;accent-color:var(--blue);cursor:pointer}
+.consent a{color:var(--cyan);text-decoration:underline}
+section.legal{padding:64px 0;border-top:1px solid var(--line)}
+.legal .wrap{max-width:820px}
+.legal h2{font-size:clamp(1.6rem,3.4vw,2.2rem)}
+.legal h3{font-size:1.1rem;margin:28px 0 8px}
+.legal p,.legal li{color:var(--muted);font-size:.97rem;max-width:72ch}
+.legal ul{margin:8px 0 0 22px;display:grid;gap:6px}
+.legal a{color:var(--cyan);text-decoration:underline}
+.legal .upd{font-size:.88rem;margin-bottom:6px}
+.copy a{text-decoration:underline;text-underline-offset:3px}.copy a:hover{color:#fff}
+
 /* Footer */
 footer{background:#03050b;border-top:1px solid var(--line);padding:64px 0 28px}
 .f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
@@ -223,14 +272,17 @@ footer li a:hover{color:#fff}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
+<noscript><div class="nsbar">JavaScript is turned off in your browser. You can still read about our products and services below, but the contact form, product details pop-ups and animations need JavaScript. Please turn it on to contact us.</div></noscript>
 
-<nav id="nav">
+<header>
+<nav id="nav" aria-label="Main">
   <div class="wrap nav-in">
     <a href="#home" class="logo" aria-label="BIOTECH AI home">
       <svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#2f7bff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M16 2 28 9v14L16 30 4 23V9z" stroke="url(#lg)" stroke-width="2"/><circle cx="16" cy="16" r="3.5" fill="url(#lg)"/><path d="M16 12.5V7M19 18l4.5 2.5M13 18l-4.5 2.5" stroke="url(#lg)" stroke-width="1.6" stroke-linecap="round"/></svg>
       BIOTECH <span>AI</span>
     </a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button>
     <div class="links" id="links">
       <a href="#about">About</a>
       <a href="#products">Products</a>
@@ -241,8 +293,11 @@ footer li a:hover{color:#fff}
     </div>
   </div>
 </nav>
+</header>
 
-<header class="hero" id="home">
+<main id="main" tabindex="-1">
+
+<section class="hero" id="home">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1>Intelligent technology that <em>moves your business forward</em></h1>
@@ -257,7 +312,7 @@ footer li a:hover{color:#fff}
       <div><b>Web development</b><small>Fast, mobile-first websites</small></div>
     </div>
   </div>
-</header>
+</section>
 
 <section class="about" id="about">
   <div class="wrap about-grid rv">
@@ -277,7 +332,7 @@ footer li a:hover{color:#fff}
 <section id="products">
   <div class="wrap">
     <div class="head rv"><h2>Products</h2><p class="lead">Subscription products priced in US dollars. Prices shown are planned prices and are not final until a product is available to order.</p></div>
-    <div class="grid pgrid rv" id="catalog"></div>
+    <div class="grid pgrid rv" id="catalog"><noscript><div class="notice" style="grid-column:1/-1"><strong>Our product line (all products are in development and not yet available to buy):</strong><ul class="feat-l" style="margin-top:12px"><li><strong>NovaChat Assistant</strong>: A support chatbot trained on your own content to answer common questions on your website. Planned Price: $19 / month. Status: In development.</li><li><strong>InsightLens Analytics</strong>: Turns your business data into clear dashboards and plain-language summaries. Planned Price: $29 / month. Status: In development.</li><li><strong>DocuMind Reader</strong>: Extracts and summarizes key information from invoices, contracts and reports. Planned Price: $12 / month. Status: In development.</li><li><strong>ContentForge Studio</strong>: Drafts articles, product descriptions and social posts in your brand voice, with review before publishing. Planned Price: $19 / month. Status: In development.</li><li><strong>SmartSearch Engine</strong>: Adds meaning-based search to your website or knowledge base. Planned Price: $29 / month. Status: In development.</li><li><strong>GuardAI Monitor</strong>: Watches your business data for unusual activity and alerts your team to review it. Planned Price: $39 / month. Status: In development.</li></ul></div></noscript></div>
   </div>
 </section>
 
@@ -343,7 +398,7 @@ footer li a:hover{color:#fff}
         <label for="service">Service interested in <span class="req">*</span>
           <select id="service" name="service" aria-describedby="e-service">
             <option value="" selected disabled>Select a service</option>
-            <option>Product Order</option><option>Early Access Request</option><option>Product Inquiry</option><option>AI Consulting</option><option>Business Automation</option><option>Custom AI Solutions</option><option>Website Development</option><option>Biotechnology Solutions</option><option>Other</option>
+            <option>Product Order</option><option>Early Access Request</option><option>Product Inquiry</option><option>AI Consulting</option><option>Business Automation</option><option>Custom AI Solutions</option><option>Website Development</option><option>Biotechnology Solutions</option><option>Privacy Request</option><option>Other</option>
           </select>
           <span class="err-t" id="e-service"></span></label>
       </div>
@@ -351,6 +406,10 @@ footer li a:hover{color:#fff}
         <textarea id="message" name="message" maxlength="2000" aria-describedby="e-message" placeholder="Tell us about your goals, timeline and any details that will help."></textarea>
         <span class="err-t" id="e-message"></span></label>
       <div class="hint"><span id="count">0</span> / 2000</div>
+      <div>
+        <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent" aria-describedby="e-consent"><span>I have read and agree to the <a href="#privacy" target="_blank" rel="noopener">Privacy Policy</a>. I understand that my details are sent to BIOTECH AI through the Web3Forms service.</span></label>
+        <span class="err-t" id="e-consent"></span>
+      </div>
       <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
       <button class="btn btn-p" type="submit" id="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <div class="notice" id="result" role="status" aria-live="polite" hidden></div>
@@ -358,15 +417,77 @@ footer li a:hover{color:#fff}
   </div>
 </section>
 
+<section class="legal" id="privacy" aria-labelledby="privacy-h">
+  <div class="wrap">
+    <h2 id="privacy-h">Privacy Policy</h2>
+    <p class="upd">Last updated: December 16, 2026</p>
+    <p>This policy explains what personal information BIOTECH AI collects through this website, why we collect it and what choices you have. It applies only to this website.</p>
+    <h3>Information we collect</h3>
+    <p>We only receive the information you choose to send us through the contact form:</p>
+    <ul><li>Your full name and email address</li><li>Your company name (optional)</li><li>The service or product you are interested in</li><li>The message you write</li><li>A record that you agreed to this Privacy Policy, with the date and time</li></ul>
+    <h3>How we use it</h3>
+    <p>We use this information to read and answer your inquiry, prepare custom quotes, handle early access requests and keep a record of our conversation with you. We do not sell your personal information.</p>
+    <h3>Third-party services</h3>
+    <ul>
+      <li><strong style="color:var(--text)">Web3Forms.</strong> The contact form is processed by the third-party service Web3Forms (web3forms.com). When you send the form, your details are transmitted to Web3Forms, which delivers them to our email inbox. Web3Forms may also process technical data needed to deliver and protect its service, such as your IP address. Please read the privacy policy on the Web3Forms website for details.</li>
+      <li><strong style="color:var(--text)">Google Fonts.</strong> This site loads fonts from Google Fonts, so Google may receive your IP address and browser information when the page loads.</li>
+      <li><strong style="color:var(--text)">GitHub Pages.</strong> This website is hosted on GitHub Pages. GitHub may keep technical server logs under its own policies.</li>
+    </ul>
+    <h3>Cookies and tracking</h3>
+    <p>This website does not currently use analytics or advertising cookies. If that changes, we will update this policy.</p>
+    <h3>How long we keep your information</h3>
+    <p>We keep inquiries for as long as needed to respond to you and to maintain reasonable business records, and then delete them.</p>
+    <h3>Your rights</h3>
+    <p>Depending on where you live, you may have the right to ask us for access to your personal information, to correct it, to delete it, or to object to how we use it. We will handle such requests in line with the laws that apply to you.</p>
+    <h3>Children</h3>
+    <p>This website is intended for businesses and adults. It is not directed at children, and we do not knowingly collect information from them.</p>
+    <h3>Contact us about privacy</h3>
+    <p>Our company details and a public privacy email address have not been published on this website yet. To make a privacy request, use the <a href="#contact">contact form</a>, choose "Privacy Request" as the service and describe what you need.</p>
+    <h3>Changes to this policy</h3>
+    <p>We may update this policy from time to time. The date at the top shows when it was last changed.</p>
+  </div>
+</section>
+
+<section class="legal" id="terms" aria-labelledby="terms-h">
+  <div class="wrap">
+    <h2 id="terms-h">Terms &amp; Conditions</h2>
+    <p class="upd">Last updated: December 16, 2026</p>
+    <p>By using this website you agree to these terms. If you do not agree, please do not use the website.</p>
+    <h3>Use of this website</h3>
+    <p>The content on this website is provided for general information about BIOTECH AI. You agree to use it lawfully and not to misuse the contact form, for example by sending spam or harmful content.</p>
+    <h3>Products, planned prices and availability</h3>
+    <ul>
+      <li>All products shown on this website are <strong style="color:var(--text)">in development</strong> and are <strong style="color:var(--text)">not yet available for purchase</strong>, unless a product is clearly marked "Available to order".</li>
+      <li>Prices shown are <strong style="color:var(--text)">Planned Prices</strong> in US dollars. They are proposals, they are not final, and they may change before a product is released. They are not an offer to sell.</li>
+      <li>This website does not process payments. "Buy Now" and "Request Early Access" only open the contact form.</li>
+      <li>An early access request is <strong style="color:var(--text)">not a guarantee</strong> that a product will be released, will be available to you immediately, or will keep the features and price shown. Sending a request does not create any purchase obligation for you or for us.</li>
+      <li>Any future purchase will be confirmed separately, with its own price, features and terms, before you pay.</li>
+    </ul>
+    <h3>Services and custom quotes</h3>
+    <p>Our services are priced by custom quote. An inquiry or a quote does not create a contract. The scope, price and timeline of any project will be agreed with you in writing before work begins.</p>
+    <h3>No professional advice</h3>
+    <p>Information on this website is not legal, financial or medical advice. Biotechnology Solutions refers to software and data work only, not laboratory, clinical or medical services.</p>
+    <h3>Intellectual property</h3>
+    <p>The text, design and graphics on this website belong to BIOTECH AI unless stated otherwise. Please do not copy or reuse them without our permission.</p>
+    <h3>Disclaimer and limits of liability</h3>
+    <p>This website and its content are provided "as is", without warranties of any kind. To the extent permitted by law, BIOTECH AI is not liable for losses that result from using this website or relying on its content.</p>
+    <h3>Third-party services and links</h3>
+    <p>This website relies on third-party services such as Web3Forms, Google Fonts and GitHub Pages. We are not responsible for their availability or practices. See our <a href="#privacy">Privacy Policy</a> for details.</p>
+    <h3>Changes and contact</h3>
+    <p>We may update these terms at any time. The date at the top shows the latest version. For questions, please use the <a href="#contact">contact form</a>.</p>
+  </div>
+</section>
+</main>
+
 <footer>
   <div class="wrap">
     <div class="f-grid">
       <div><a href="#home" class="logo" style="margin-bottom:14px">BIOTECH <span>AI</span></a><p>AI products, automation and web development for ambitious companies worldwide.</p></div>
-      <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#why">Why us</a></li><li><a href="#process">Process</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#why">Why us</a></li><li><a href="#process">Process</a></li><li><a href="#privacy">Privacy Policy</a></li><li><a href="#terms">Terms &amp; Conditions</a></li></ul></div>
       <div><h4>Solutions</h4><ul><li><a href="#products">AI products</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Consulting</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#contact">Send an inquiry</a></li><li><a href="#home">Back to top</a></li></ul></div>
     </div>
-    <div class="copy"><span>&copy; <span id="yr">2026</span> BIOTECH AI. All rights reserved.</span><span><a href="#contact">Contact us</a></span></div>
+    <div class="copy"><span>&copy; <span id="yr">2026</span> BIOTECH AI. All rights reserved.</span><span><a href="#privacy">Privacy Policy</a> &nbsp;|&nbsp; <a href="#terms">Terms &amp; Conditions</a> &nbsp;|&nbsp; <a href="#contact">Contact us</a></span></div>
   </div>
 </footer>
 
@@ -384,8 +505,24 @@ const ENDPOINT = "https://api.web3forms.com/submit";
 /* Nav: scroll state + mobile menu */
 const nav=document.getElementById('nav'),burger=document.getElementById('burger'),links=document.getElementById('links');
 addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
-burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)});
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+const RM=matchMedia('(prefers-reduced-motion:reduce)'),sb=()=>RM.matches?'auto':'smooth',MQ=matchMedia('(max-width:720px)');
+function setMenu(open,returnFocus){
+  links.classList.toggle('open',open);burger.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+  if(MQ.matches&&!open)links.setAttribute('inert','');else links.removeAttribute('inert');
+  if(open&&MQ.matches)links.querySelector('a').focus();
+  if(!open&&returnFocus)burger.focus();
+}
+burger.addEventListener('click',()=>setMenu(!links.classList.contains('open')));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open'))setMenu(false,true)});
+document.addEventListener('click',e=>{if(links.classList.contains('open')&&!e.target.closest('#nav'))setMenu(false)});
+MQ.addEventListener('change',()=>setMenu(false));
+setMenu(false);
+/* Highlight the current section in the menu */
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.querySelectorAll('a[href^="#"]').forEach(a=>{a.getAttribute('href')==='#'+e.target.id?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
+['about','products','services','why','process','contact'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
+
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 /* Section reveal on scroll */
@@ -428,7 +565,7 @@ function goContact(service,msg){
   const sel=document.getElementById('service'),ta=document.getElementById('message'),cnt=document.getElementById('count');
   if(service){sel.value=service;sel.removeAttribute('aria-invalid');document.getElementById('e-service').textContent=''}
   if(msg&&(!ta.value.trim()||ta.value===lastPrefill)){ta.value=msg;lastPrefill=msg;cnt.textContent=msg.length}
-  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  document.getElementById('contact').scrollIntoView({behavior:sb()});
   setTimeout(()=>document.getElementById('name').focus({preventScroll:true}),700);
 }
 
@@ -534,18 +671,19 @@ const rules={
   email:v=>!v?'Please enter your email address.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'Enter a valid email, such as name@company.com.':'',
   company:v=>/[<>]/.test(v)?'Company name contains invalid characters.':'',
   service:v=>!v?'Please choose a service.':'',
-  message:v=>v.length<20?'Please write at least 20 characters so we understand your needs.':''
+  message:v=>v.length<20?'Please write at least 20 characters so we understand your needs.':'',
+  consent:()=>field('consent').checked?'':'Please agree to the Privacy Policy before sending your message.'
 };
 function check(id){const el=field(id),err=rules[id](el.value.trim());err?setErr(el,err):clearErr(el);return !err}
 Object.keys(rules).forEach(id=>{
   const el=field(id);
-  el.addEventListener('blur',()=>{if(el.value.trim()||el.hasAttribute('aria-invalid'))check(id)});
+  el.addEventListener('blur',()=>{if(el.hasAttribute('aria-invalid')||(id!=='consent'&&el.value.trim()))check(id)});
   el.addEventListener('input',()=>{if(el.hasAttribute('aria-invalid'))check(id)});
   el.addEventListener('change',()=>{if(el.hasAttribute('aria-invalid'))check(id)});
 });
 msgEl.addEventListener('input',()=>countEl.textContent=msgEl.value.length);
 
-function showResult(html){result.innerHTML=html;result.hidden=false;result.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function showResult(html){result.innerHTML=html;result.hidden=false;result.scrollIntoView({behavior:sb(),block:'nearest'})}
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const btn=document.getElementById('submit'),btnHTML=btn.innerHTML;
@@ -584,7 +722,8 @@ form.addEventListener('submit',async e=>{
         subject:'New BIOTECH AI website inquiry: '+d.service,
         from_name:'BIOTECH AI Website',
         name:d.name,email:d.email,company:d.company||'Not provided',service:d.service,message:d.message,
-        botcheck:field('website').value
+        botcheck:field('website').value,
+        privacy_consent:'Agreed to the Privacy Policy on '+new Date().toISOString()
       })
     });
     const data=await res.json().catch(()=>null);

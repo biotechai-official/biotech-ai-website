@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://biotechai-official.github.io/biotech-ai-website/sitemap.xml
